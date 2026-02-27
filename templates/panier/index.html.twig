@@ -1,0 +1,240 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Panier - TiGlow{% endblock %}
+
+{% block body %}
+<section class="panier-page">
+    <div class="panier-header">
+        <h1>Mon Panier</h1>
+    </div>
+
+    {% if panier and panier.items|length > 0 %}
+    <div class="panier-container">
+        <div class="panier-items">
+            {% set total = 0 %}
+            {% for item in panier.items %}
+                {% set sous_total = item.produit.prix * item.quantite %}
+                {% set total = total + sous_total %}
+                <div class="panier-ligne">
+                    <div class="panier-img">
+                        <img src="{{ asset('assets/images/produits/' ~ item.produit.image) }}" alt="{{ item.produit.nom }}">
+                    </div>
+                    <div class="panier-info">
+                        <h3>{{ item.produit.nom }}</h3>
+                        <p>{{ item.produit.description }}</p>
+                        <span class="panier-prix">{{ (item.produit.prix / 100)|number_format(2, ',', ' ') }} €</span>
+                    </div>
+                    <div class="panier-qty">
+                        <span>Qté : {{ item.quantite }}</span>
+                    </div>
+                    <div class="panier-sous-total">
+                        {{ (sous_total / 100)|number_format(2, ',', ' ') }} €
+                    </div>
+                    <div class="panier-action">
+                        <a href="{{ path('app_panier_supprimer', {id: item.id}) }}" class="btn-supprimer">Retirer</a>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="panier-recap">
+            <h2>Récapitulatif</h2>
+            <div class="recap-ligne">
+                <span>Sous-total</span>
+                <span>{{ (total / 100)|number_format(2, ',', ' ') }} €</span>
+            </div>
+            <div class="recap-ligne">
+                <span>Livraison</span>
+                <span>Gratuite</span>
+            </div>
+            <div class="recap-total">
+                <span>Total</span>
+                <span>{{ (total / 100)|number_format(2, ',', ' ') }} €</span>
+            </div>
+            <a href="#" class="btn-commande">Passer la commande</a>
+            <a href="{{ path('app_corps') }}" class="btn-continuer">← Continuer mes achats</a>
+        </div>
+    </div>
+
+    {% else %}
+        <div class="panier-vide">
+            <p>Ton panier est vide.</p>
+            <a href="{{ path('app_corps') }}" class="btn-commande">Découvrir nos produits</a>
+        </div>
+    {% endif %}
+</section>
+
+<style>
+.panier-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.panier-header {
+    border-bottom: 1px solid #e8e0db;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1rem;
+}
+
+.panier-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: #1a1a1a;
+}
+
+.panier-container {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 3rem;
+    align-items: start;
+}
+
+.panier-ligne {
+    display: grid;
+    grid-template-columns: 100px 1fr 100px 100px 80px;
+    gap: 1.5rem;
+    align-items: center;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #f0ebe8;
+}
+
+.panier-img img {
+    width: 100px;
+    height: 130px;
+    object-fit: cover;
+    background: #f8f8f8;
+}
+
+.panier-info h3 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.4rem;
+    color: #1a1a1a;
+}
+
+.panier-info p {
+    font-size: 0.78rem;
+    color: #888;
+    margin-bottom: 0.5rem;
+}
+
+.panier-prix {
+    font-size: 0.85rem;
+    color: #1a1a1a;
+    font-weight: 500;
+}
+
+.panier-qty {
+    font-size: 0.82rem;
+    color: #555;
+    text-align: center;
+}
+
+.panier-sous-total {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-align: right;
+    color: #1a1a1a;
+}
+
+.btn-supprimer {
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    color: #888;
+    text-decoration: underline;
+    cursor: pointer;
+    text-align: center;
+    display: block;
+    transition: color 0.2s;
+}
+.btn-supprimer:hover { color: #c4607a; }
+
+/* RECAP */
+.panier-recap {
+    background: #faf7f5;
+    border: 1px solid #e8e0db;
+    padding: 2rem;
+    position: sticky;
+    top: 2rem;
+}
+
+.panier-recap h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    margin-bottom: 1.5rem;
+    color: #1a1a1a;
+}
+
+.recap-ligne {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.82rem;
+    color: #555;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #ede8e5;
+}
+
+.recap-total {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1a1a1a;
+    padding: 1rem 0;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+}
+
+.btn-commande {
+    display: block;
+    width: 100%;
+    padding: 1rem;
+    background: #1a1a1a;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    transition: background 0.3s;
+    margin-bottom: 0.8rem;
+}
+.btn-commande:hover { background: #c4607a; }
+
+.btn-continuer {
+    display: block;
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: #888;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+.btn-continuer:hover { color: #1a1a1a; }
+
+.panier-vide {
+    text-align: center;
+    padding: 5rem 2rem;
+}
+.panier-vide p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: #888;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 900px) {
+    .panier-container { grid-template-columns: 1fr; }
+    .panier-ligne { grid-template-columns: 80px 1fr 60px; }
+    .panier-sous-total, .panier-action { display: none; }
+}
+</style>
+{% endblock %}

@@ -1,0 +1,193 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Profil - TiGlow{% endblock %}
+
+{% block body %}
+<section class="profil-page">
+
+    <div class="profil-header">
+        <p class="form-tag">Mon Espace</p>
+        <h1>Bonjour, {{ user.prenom }} ✨</h1>
+    </div>
+
+    <div class="profil-grid">
+
+        <!-- INFOS PERSONNELLES -->
+        <div class="profil-card">
+            <h2>Informations personnelles</h2>
+            <div class="profil-ligne">
+                <span class="profil-label">Prénom</span>
+                <span class="profil-value">{{ user.prenom }}</span>
+            </div>
+            <div class="profil-ligne">
+                <span class="profil-label">Nom</span>
+                <span class="profil-value">{{ user.nom }}</span>
+            </div>
+            <div class="profil-ligne">
+                <span class="profil-label">Email</span>
+                <span class="profil-value">{{ user.email }}</span>
+            </div>
+            <div class="profil-ligne">
+                <span class="profil-label">Téléphone</span>
+                <span class="profil-value">{{ user.telephone }}</span>
+            </div>
+            <div class="profil-ligne">
+                <span class="profil-label">Date de naissance</span>
+                <span class="profil-value">{{ user.datedenaissance|date('d/m/Y') }}</span>
+            </div>
+        </div>
+
+        <!-- ADRESSES -->
+        {% if user.addresses|length > 0 %}
+    {% for adresse in user.addresses %}
+        <div class="adresse-item">
+            <p><strong>{{ adresse.titre }}</strong></p>
+            <p>{{ adresse.adress }}</p>
+            <p>{{ adresse.cp }} {{ adresse.ville }}</p>
+            <p>{{ adresse.pays }}</p>
+        </div>
+    {% endfor %}
+{% else %}
+    <p class="profil-empty">Aucune adresse enregistrée.</p>
+    <a href="#" class="btn-ajouter-adresse">+ Ajouter une adresse</a>
+{% endif %}
+        </div>
+
+        <!-- PANIER / COMMANDES -->
+        <div class="profil-card">
+            <h2>Accès rapide</h2>
+            <a href="{{ path('app_panier') }}" class="profil-action">
+                <span>🛒</span> Mon panier
+            </a>
+            <a href="{{ path('app_corps') }}" class="profil-action">
+                <span>✨</span> Continuer mes achats
+            </a>
+            <a href="{{ path('app_logout') }}" class="profil-action logout">
+                <span>→</span> Se déconnecter
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<style>
+.profil-page {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+}
+
+.profil-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #e8e0db;
+}
+
+.form-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #c4607a;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+}
+
+.profil-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #1a1a1a;
+}
+
+.profil-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .profil-grid { grid-template-columns: 1fr; }
+}
+
+.profil-card {
+    background: #faf7f5;
+    border: 1px solid #e8e0db;
+    padding: 2rem;
+}
+
+.profil-card h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: #1a1a1a;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid #e8e0db;
+    letter-spacing: 0.05em;
+}
+
+.profil-ligne {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid #f0ebe8;
+}
+
+.profil-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #888;
+    font-weight: 500;
+}
+
+.profil-value {
+    font-size: 0.88rem;
+    color: #1a1a1a;
+}
+
+.adresse-item {
+    padding: 1rem 0;
+    border-bottom: 1px solid #f0ebe8;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: #444;
+}
+
+.profil-empty {
+    font-size: 0.82rem;
+    color: #aaa;
+    margin-bottom: 1rem;
+}
+
+.btn-ajouter-adresse {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    color: #c4607a;
+    text-decoration: none;
+    border-bottom: 1px solid #c4607a;
+    padding-bottom: 2px;
+}
+
+.profil-action {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid #f0ebe8;
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.profil-action:hover { color: #c4607a; }
+.profil-action.logout { color: #888; }
+.profil-action.logout:hover { color: #c4607a; }
+</style>
+
+{% endblock %}

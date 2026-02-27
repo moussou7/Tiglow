@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Produits index{% endblock %}
+
+{% block body %}
+    <h1>Produits index</h1>
+
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Nom</th>
+                <th>Prix</th>
+                <th>Description</th>
+                <th>Stock</th>
+                <th>Slug</th>
+                <th>Image</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for produit in produits %}
+        <div class="produits">
+        <img src="{{ asset('uploads/images/'~ produits.image) }}" width="150">
+            <tr>
+                <td>{{ produit.id }}</td>
+                <td>{{ produit.Nom }}</td>
+                <td>{{ produit.Prix }}</td>
+                <td>{{ produit.Description }}</td>
+                <td>{{ produit.Stock }}</td>
+                <td>{{ produit.slug }}</td>
+                <td>{{ produit.Image }}</td>
+                <td>
+                    <a href="{{ path('app_produits_show', {'id': produit.id}) }}">show</a>
+                    <a href="{{ path('app_produits_edit', {'id': produit.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="8">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_produits_new') }}">Create new</a>
+{% endblock %}
